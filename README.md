@@ -56,8 +56,7 @@ Restart Claude Code (or open `/hooks`) and you're set.
 ## Usage
 
 1. `Win+Shift+S` — snip anything; it lands on the clipboard.
-2. Type your prompt with a trigger word: *«скрін — цей відступ зламаний»* /
-   *"screenshot — why is this button misaligned?"*
+2. Type your prompt with a trigger word: *"screenshot — why is this button misaligned?"*
 3. Claude sees the image. That's it. Saved PNGs live in `~/.claude/clipshots/`
    (it's a cache — safe to clean).
 
@@ -76,26 +75,6 @@ No hook installed? `Win+Shift+S` → `/clipshot` does the same, a bit slower.
 Delete `~/.claude/skills/clipshot/`, `~/.claude/hooks/clipshot-hook.ps1`,
 the `UserPromptSubmit` entry in `settings.json`, and (optionally)
 `~/.claude/clipshots/`.
-
----
-
-## Українською
-
-**Проблема:** Win+Shift+S кладе скріншот у буфер, але Ctrl+V у Claude Code
-мовчить — Warp (і більшість терміналів) не передають картинку з буфера в
-CLI-застосунок, а нативна вставка зображень на Windows у Claude Code ще не
-підтримується.
-
-**Обхід:** PowerShell-скрипт забирає картинку з буфера напряму у файл, Claude
-його читає. Два рівні: скіл `/clipshot` (повільніше) і хук (миттєво — пишеш
-«скрін» у повідомленні, і картинка вже в контексті). Тригери: `скрін`,
-`скрин`, `clipshot`, `screenshot`.
-
-**Встановлення:** `git clone` → `.\install.ps1` → (опційно) додай хук у
-`~/.claude/settings.json` за сніпетом вище — або просто попроси свого Claude
-Code це зробити. Перезапусти Claude Code.
-
-**Використання:** Win+Shift+S → «скрін: <твій коментар>» → готово.
 
 ---
 
